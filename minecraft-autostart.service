@@ -1,0 +1,18 @@
+[Unit]
+Description=Minecraft Server
+After=network.target
+
+[Service]
+User=server
+Group=server
+WorkingDirectory=/home/server/server
+#Use Screen for clean for clean server startup and shutdown -> no world corruption
+ExecStart=/usr/bin/screen -DmS minecraft /bin/bash /home/server/server/run.sh
+ExecStop=/usr/bin/screen -S minecraft -X stuff "stop\n"
+Restart=always
+TimeoutStopSec=60s
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+
